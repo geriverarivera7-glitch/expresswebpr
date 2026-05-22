@@ -4,12 +4,11 @@ Bilingual (ES/EN) static marketing site for Express Clinical Lab, Guayama, Puert
 
 ## Stack
 
-- Vite + React 18 + TypeScript
+- Vite + React 19 + TypeScript
 - Tailwind CSS v3 with custom brand theme
 - Framer Motion for animations
-- react-router-dom v6 — `/es/*` and `/en/*` routes
+- react-router-dom v7 — `/es/*` and `/en/*` routes
 - react-i18next — translation files in `src/locales/`
-- qrcode.react — Jerry Rivera vCard QR code
 - react-helmet-async — per-page SEO meta tags
 - lucide-react — icons
 
@@ -21,6 +20,8 @@ npm run dev       # http://localhost:5173
 npm run build     # production build → dist/
 npm run preview   # preview the production build
 ```
+
+For future edits, see [EDITING.md](./EDITING.md).
 
 ## Deploy to Vercel
 
@@ -37,6 +38,9 @@ Edit `src/locales/es/common.json` (Spanish) and `src/locales/en/common.json` (En
 
 ### Logo
 Replace `src/assets/logo.png` with updated file (same name).
+
+### Homepage hero image
+Replace `src/assets/home-hero-care.jpg`, or update the import in `src/pages/Home.tsx`.
 
 ### Hours of operation
 Update `loc1Hours` / `loc2Hours` in both translation files.
@@ -57,11 +61,9 @@ Add a MisResultados.com link in nav and footer.
 
 | Item | Where to update |
 |------|----------------|
-| Hours of operation | `src/locales/*/common.json` → `loc1Hours`, `loc2Hours` |
-| Real facility photos | Replace Unsplash URLs in page components |
-| Client logo image files | `clients` arrays in Home.tsx / ForBusinesses.tsx |
-| Social media URLs | Footer.tsx — Facebook and Instagram hrefs |
-| Contact form endpoint | Contact.tsx `handleSubmit` (add Formspree or Web3Forms) |
+| Contact form endpoint | Form submit handlers in `src/pages/Contact.tsx`, `src/pages/AtHomeService.tsx`, `src/pages/ForBusinesses.tsx` |
+| Appointment booking | Add a route/widget when the provider is chosen |
+| Final legal/privacy review | `src/locales/*/common.json` → `privacy` |
 
 ## Routing
 
@@ -69,10 +71,12 @@ Add a MisResultados.com link in nav and footer.
 |---------|---------|
 | `/es/` | `/en/` |
 | `/es/servicios` | `/en/servicios` |
+| `/es/pruebas` | `/en/pruebas` |
+| `/es/domicilio` | `/en/domicilio` |
 | `/es/empresas` | `/en/empresas` |
-| `/es/ubicaciones` | `/en/ubicaciones` |
+| `/es/localidades` | `/en/localidades` |
 | `/es/nosotros` | `/en/nosotros` |
 | `/es/contacto` | `/en/contacto` |
 | `/es/privacidad` | `/en/privacidad` |
 
-Language preference persists in `localStorage` key `lang`.
+Legacy `/ubicaciones` redirects to `/localidades`. Language preference persists in `localStorage` key `lang`, but direct `/es/*` or `/en/*` URLs take priority.
